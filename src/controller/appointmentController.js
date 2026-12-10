@@ -54,6 +54,10 @@ export const cancelAppointment = async (req,res)=>{
             data: []
         });
     } catch (error) {
-        
+        res.status(400).json({
+            status: false,
+            message: error.message,
+            data: []
+        });
     }
 }
