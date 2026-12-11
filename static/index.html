@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Server side Events</h2>
+    <button onclick="startServer()">Start</button>
+    <button onclick="stopServer()">Stop</button>
+    <div id="messages"></div>
+    <script>
+        let eventsource = null;
+        function startServer(){
+            if(eventsource){   // prevents the overlap muliple click 
+                return;
+            }
+            eventsource = new EventSource('http://localhost:5007/event');
+            eventsource.onmessage = (event)=> {
+                console.log(event.data);
+                document.getElementById('messages').innerHTML += `<p>${event.data}</p>`;
+            };
+        }
+        function stopServer(){
+            if(eventsource){
+                eventsource.close();
+                eventsource = null;
+                alert("Server Stopped")
+            }
+        }
+    </script>
+</body>
+</html>
