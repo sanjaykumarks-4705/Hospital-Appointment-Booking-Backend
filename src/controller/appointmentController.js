@@ -37,6 +37,13 @@ export const cancelAppointment = async (req,res)=>{
     try {
         const {id}= req.body;
         const data = await Appointment.findById(id);
+        if(!data){
+            return res.status(400).json({
+                status: false,
+                message: "Appointment not found",
+                data: []
+            });
+        }
         const update_data = await Doctor.findByIdAndUpdate(
             data.doctor_id, {$set: {status: "available"}},{new: true}
         );

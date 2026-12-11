@@ -41,8 +41,8 @@ export const adddoctor = async (req,res)=>{
 
 export const editdoctor = async (req,res)=>{
     try {
-        const {id,hospital_id,doctor_id,specialist,status} = req.body;
-        const exist1 = await User.findById(doctor_id);
+        const {id,hospital_id,doctor_user_id,specialist,status} = req.body;
+        const exist1 = await User.findById(doctor_user_id);
         const exist2 = await Hospital.findById(hospital_id);
         if(!exist1 || !exist2){
             return res.status(400).json({
@@ -90,7 +90,7 @@ export const getdoctors = async (req,res)=>{
             {
                 $lookup:{
                     from: "users",
-                    localField: "doctor_id",
+                    localField: "doctor_user_id",
                     foreignField: "_id",
                     as: "UserDetails"
                 }
@@ -140,7 +140,7 @@ export const getdoctor = async (req,res)=>{
             {
                 $lookup:{
                     from: "users",
-                    localField: "doctor_id",
+                    localField: "doctor_user_id",
                     foreignField: "_id",
                     as: "UserDetails"
                 }
